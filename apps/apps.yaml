@@ -42,3 +42,14 @@
   screenshots:
     - ../president/assets/og_image_search.png
     - ../president/assets/president.jpg
+    
+- name: Angus Weather Pro
+  description: 極致天氣 防災一點通
+  url: ../angus-weather/
+  icon: ../angus-weather/icon-512.png
+    
+- name: NcueLink
+  description: 彰師通
+  url: https://ncuelink.github.io/webapp/
+  icon: https://ncuelink.github.io/webapp/icon-512.png
+
