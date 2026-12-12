@@ -48,8 +48,8 @@
   url: ../angus-weather/
   icon: ../angus-weather/icon-512.png
     
-- name: NcueLink
-  description: 彰師通
+- name: 彰師通 NcueLink
+  description: 校園資訊 一手掌握
   url: https://ncuelink.github.io/webapp/
   icon: https://ncuelink.github.io/webapp/icon-512.png
 
