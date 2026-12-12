@@ -13,6 +13,8 @@
 
     <!-- 引入 Marked.js 用於解析 Markdown -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- 引入 js-yaml 用於解析 App 清單 -->
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
 
     <style>
         :root {
@@ -310,7 +312,7 @@
     <div id="toast">連結已複製</div>
 
     <script>
-        const APPS_SOURCE = './apps/apps.json';
+        const APPS_SOURCE = './apps/apps.yaml';
         const DEFAULT_GITHUB = 'https://github.com/anguscheng0427';
         let allApps = [];
         let currentAppUrl = '';
@@ -321,8 +323,19 @@
             try {
                 const res = await fetch(APPS_SOURCE);
                 if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
-                allApps = await res.json();
-                
+                const text = await res.text();
+                let parsed;
+                try {
+                    parsed = jsyaml.load(text);
+                } catch (yamlErr) {
+                    // js-yaml 的錯誤會帶行號，方便找出哪一行寫錯
+                    const line = yamlErr.mark ? `第 ${yamlErr.mark.line + 1} 行附近：` : '';
+                    throw new Error(`${line}${yamlErr.reason || yamlErr.message}`);
+                }
+                if (!Array.isArray(parsed)) throw new Error('apps.yaml 最外層應該是以「- name:」開頭的清單');
+                // 略過缺少 name 的項目，避免單一筆資料寫錯讓整頁壞掉
+                allApps = parsed.filter(app => app && typeof app === 'object' && app.name);
+
                 gridContainer.innerHTML = '';
                 allApps.forEach((app, index) => {
                     gridContainer.appendChild(createCard(app, index));
@@ -334,7 +347,7 @@
                         <div style="font-size:20px; font-weight:bold; margin-bottom:8px;">哎呀！讀取失敗了</div>
                         <div style="color:#8e8e93; margin-bottom:20px; font-size:15px;">看起來有些線路秀逗了。不過別擔心，這不是你的問題！</div>
                         <div style="text-align:left; margin-bottom:5px; font-size:12px; color:#999;">給 Angus 的工程訊息:</div>
-                        <div class="error-tech">${e.message}<br>請確認 apps.json 格式是否正確。</div>
+                        <div class="error-tech">${e.message}<br>請確認 apps/apps.yaml 格式是否正確（縮排請用空格，不要用 Tab）。</div>
                     </div>
                 `;
             }
