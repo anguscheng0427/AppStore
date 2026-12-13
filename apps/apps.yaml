@@ -47,6 +47,11 @@
   description: 極致天氣 防災一點通
   url: ../angus-weather/
   icon: ../angus-weather/icon-512.png
+
+- name: FocusFlight : Angus Airlines
+  description: 用飛行的方式專注
+  url: ../FocusFlight/
+  icon: ../FocusFlight/icons/icon-512.png
     
 - name: 彰師通 NcueLink
   description: 校園資訊 一手掌握
