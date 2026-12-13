@@ -48,7 +48,7 @@
   url: ../angus-weather/
   icon: ../angus-weather/icon-512.png
 
-- name: FocusFlight : Angus Airlines
+- name: "FocusFlight : Angus Airlines"
   description: 用飛行的方式專注
   url: ../FocusFlight/
   icon: ../FocusFlight/icons/icon-512.png
